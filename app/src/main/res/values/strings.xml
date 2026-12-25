@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Zero Cleaner</string>
+    <string name="dash">—</string>
+    <string name="analyze">Analyze</string>
+    <string name="system_apps">System</string>
+    <string name="app_icon">App icon</string>
+    <string name="clear">Clear</string>
+    <string name="back">Back</string>
+
+    <string name="nav_home">Home</string>
+    <string name="nav_apps">Apps</string>
+    <string name="nav_more">More</string>
+    <string name="status_checking">Checking access…</string>
+    <string name="status_ready">Ready</string>
+    <string name="status_offline">Offline</string>
+    <string name="status_grant">Grant</string>
+    <string name="history_sub">Recent cleaning sessions</string>
+    <string name="settings_sub">Auto mode, turbo, theme</string>
+    <string name="about_sub">FOSS · Shizuku powered</string>
+    <string name="banner_permission">Shell access is off. Grant Shizuku / Porter to clean caches.</string>
+    <string name="space_total">Total space</string>
+    <string name="space_used">Used space</string>
+    <string name="space_cache">Cache</string>
+    <string name="whitelist">Whitelist</string>
+    <string name="not_scanned">Not scanned yet</string>
+    <string name="search_apps">Search apps</string>
+    <string name="empty_apps">No app caches found. Tap Analyze to scan.</string>
+    <string name="history">History</string>
+    <string name="settings">Settings</string>
+    <string name="about">About</string>
+    <string name="version_footer">Zero Cleaner %1$s · FOSS · Shizuku</string>
+    <string name="can_be_cleared">Can be cleared</string>
+    <string name="nothing_to_clean">Nothing to clean</string>
+    <string name="permission_granted">Access granted</string>
+    <string name="selected_apps">%1$d selected</string>
+
+    <string name="status_no_shizuku">Shizuku / Porter is not running</string>
+    <string name="status_no_shizuku_sub">Start Shizuku or Porter to allow shell access.</string>
+    <string name="open_shizuku">Open</string>
+    <string name="status_permission">Permission needed</string>
+    <string name="status_permission_sub">Grant Shizuku / Porter access to clean caches.</string>
+    <string name="grant_access">Grant</string>
+    <string name="status_connected_sub">Shell access granted · UID %1$d</string>
+
+    <string name="need_permission">Grant Shizuku access first</string>
+    <string name="scan_failed">Scan failed: %1$s</string>
+    <string name="shizuku_missing">Install Shizuku or Porter first</string>
+    <string name="cleaned_all">Cleaned %1$d apps</string>
+
+    <string name="history_empty">No cleaning sessions yet.</string>
+    <string name="history_details_title">Cleaning details</string>
+    <string name="history_details_apps">APPS CLEANED</string>
+    <string name="history_detail_empty">No per-app details recorded for this session.</string>
+
+    <string name="whitelist_empty">No apps whitelisted. Star an app to protect its cache.</string>
+    <string name="whitelist_count">%1$d protected apps · Tap X to remove</string>
+    <string name="whitelist_sub">Starred apps are protected from Clean all. Tap the X to remove one.</string>
+    <string name="whitelisted">Whitelisted</string>
+    <string name="select_all">Select all</string>
+    <string name="deselect_all">Deselect all</string>
+    <string name="select_apps_first">Select apps first</string>
+    <string name="clean_selected_title">Clean selected caches</string>
+    <string name="clean_selected_message">Clear cache for %1$d selected apps?</string>
+    <string name="clean">Clean</string>
+
+    <string name="settings_shizuku">Access</string>
+    <string name="settings_cleaning">Cleaning</string>
+    <string name="settings_appearance">Appearance</string>
+    <string name="settings_auto_mode">Auto mode</string>
+    <string name="settings_auto_mode_sub">Pick safe defaults and keep whitelisted apps safe.</string>
+    <string name="settings_turbo">Turbo mode</string>
+    <string name="settings_turbo_sub">Trim caches more aggressively using pm trim-caches.</string>
+    <string name="settings_ignore_tiny">Ignore tiny cache</string>
+    <string name="settings_ignore_tiny_sub">Skip apps with less than 1 MB of cache.</string>
+    <string name="settings_theme">Theme color</string>
+    <string name="theme_lavender">Lavender</string>
+    <string name="theme_teal">Teal</string>
+    <string name="theme_pink">Pink</string>
+    <string name="settings_reset">Reset</string>
+    <string name="settings_reset_title">Reset settings</string>
+    <string name="settings_reset_message">Restore all settings to defaults?</string>
+    <string name="settings_reset_done">Settings reset</string>
+
+    <string name="about_body">Zero Cleaner is a free and open source cache cleaner powered by Shizuku shell access. No ads, no trackers, no limits.</string>
+    <string name="about_version">Version %1$s</string>
+    <string name="about_source">Source code</string>
+    <string name="about_license">License</string>
+    <string name="about_license_value">GNU General Public License v3.0</string>
+    <string name="about_shizuku">Powered by Shizuku / Porter</string>
+
+    <string name="done">Done</string>
+
+    <plurals name="history_sessions">
+        <item quantity="one">%d cleaning session</item>
+        <item quantity="other">%d cleaning sessions</item>
+    </plurals>
+
+    <plurals name="app_count">
+        <item quantity="one">%d app</item>
+        <item quantity="other">%d apps</item>
+    </plurals>
+</resources>

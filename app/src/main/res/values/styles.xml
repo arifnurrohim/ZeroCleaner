@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.ZeroCleaner" parent="@android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/bg</item>
+        <item name="android:colorAccent">@color/accent_lavender</item>
+        <item name="android:statusBarColor">@color/bg</item>
+        <item name="android:navigationBarColor">@color/bg</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+        <item name="android:fontFamily">sans-serif</item>
+    </style>
+
+    <style name="Theme.ZeroCleaner.Teal" parent="@style/Theme.ZeroCleaner">
+        <item name="android:colorAccent">@color/accent_teal</item>
+    </style>
+
+    <style name="Theme.ZeroCleaner.Pink" parent="@style/Theme.ZeroCleaner">
+        <item name="android:colorAccent">@color/accent_pink</item>
+    </style>
+
+    <style name="AppButton" parent="@android:style/Widget.Material.Button">
+        <item name="android:backgroundTint">?android:attr/colorAccent</item>
+        <item name="android:textColor">@color/on_accent</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+    </style>
+
+    <style name="AppButtonSecondary" parent="@style/AppButton">
+        <item name="android:backgroundTint">@color/surface2</item>
+        <item name="android:textColor">@color/text</item>
+    </style>
+
+    <style name="AppButtonSmall" parent="@style/AppButton">
+        <item name="android:minHeight">36dp</item>
+        <item name="android:paddingLeft">14dp</item>
+        <item name="android:paddingRight">14dp</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+
+    <style name="TextTitle">
+        <item name="android:textColor">@color/text</item>
+        <item name="android:textSize">22sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="TextBody">
+        <item name="android:textColor">@color/text</item>
+        <item name="android:textSize">14sp</item>
+    </style>
+
+    <style name="TextDim">
+        <item name="android:textColor">@color/text_dim</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+</resources>

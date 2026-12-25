@@ -1,0 +1,9 @@
+cd /storage/emulated/0/#Git/ZeroCleaner
+can u fork com.redsoft.zerocleaner
+with rename package name to "app.arifnurrohim.cleaner
+this app using Accessibility service for cleaning. replace using shizuku for cleaning.
+make it foss apps without limitations and ads, and I want publish to GitHub save the source to 
+/storage/emulated/0/#Git/ZeroCleaner
+when app open launch get permission from shizuku
+sign using env_ZeroCleaner
+it's different ui , can u clone/fork whole ui and feature from com.redsoft.zerocleaner

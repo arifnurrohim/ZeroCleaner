@@ -1,0 +1,9 @@
+build/
+env_ZeroCleaner
+release.keystore
+*.keystore
+*.jks
+local.properties
+.idea/
+*.iml
+.DS_Store
