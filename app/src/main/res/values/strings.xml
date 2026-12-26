@@ -60,8 +60,6 @@
     <string name="select_all">Select all</string>
     <string name="deselect_all">Deselect all</string>
     <string name="select_apps_first">Select apps first</string>
-    <string name="clean_selected_title">Clean selected caches</string>
-    <string name="clean_selected_message">Clear cache for %1$d selected apps?</string>
     <string name="clean">Clean</string>
 
     <string name="settings_shizuku">Access</string>

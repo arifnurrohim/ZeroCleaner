@@ -1,6 +1,5 @@
 package app.arifnurrohim.cleaner;
 
-import android.app.AlertDialog;
 import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.net.Uri;
@@ -713,7 +712,6 @@ public final class MainActivity extends BaseActivity
             return;
         }
         final List<AppEntry> targets = new ArrayList<>();
-        long bytes = 0L;
         for (AppEntry entry : allEntries) {
             if (!selectedPackages.contains(entry.packageName)) {
                 continue;
@@ -722,20 +720,12 @@ public final class MainActivity extends BaseActivity
                 continue;
             }
             targets.add(entry);
-            bytes += entry.cacheBytes;
         }
         if (targets.isEmpty()) {
             toast(R.string.nothing_to_clean);
             return;
         }
-        final long totalBytes = bytes;
-        new AlertDialog.Builder(this)
-                .setTitle(R.string.clean_selected_title)
-                .setMessage(getString(R.string.clean_selected_message, targets.size())
-                        + "\n" + size(totalBytes))
-                .setNegativeButton(android.R.string.cancel, null)
-                .setPositiveButton(R.string.clean, (dialog, which) -> cleanApps(targets))
-                .show();
+        cleanApps(targets);
     }
 
     private void cleanApps(List<AppEntry> targets) {
