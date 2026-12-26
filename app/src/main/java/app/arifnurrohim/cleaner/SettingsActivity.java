@@ -39,6 +39,11 @@ public final class SettingsActivity extends BaseActivity
         turbo.setChecked(Prefs.isTurbo(this));
         turbo.setOnCheckedChangeListener((buttonView, checked) -> Prefs.setTurbo(this, checked));
 
+        Switch checkOpen = findViewById(R.id.settings_check_open);
+        checkOpen.setChecked(Prefs.isCheckOnOpen(this));
+        checkOpen.setOnCheckedChangeListener((buttonView, checked) ->
+                Prefs.setCheckOnOpen(this, checked));
+
         Switch tiny = findViewById(R.id.settings_tiny);
         tiny.setChecked(Prefs.ignoreTiny(this));
         tiny.setOnCheckedChangeListener((buttonView, checked) -> Prefs.setIgnoreTiny(this, checked));

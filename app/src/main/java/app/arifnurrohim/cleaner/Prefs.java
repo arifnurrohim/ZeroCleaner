@@ -51,11 +51,19 @@ public final class Prefs {
     }
 
     public static boolean isTurbo(Context context) {
-        return prefs(context).getBoolean("turbo", false);
+        return prefs(context).getBoolean("turbo", true);
     }
 
     public static void setTurbo(Context context, boolean value) {
         prefs(context).edit().putBoolean("turbo", value).apply();
+    }
+
+    public static boolean isCheckOnOpen(Context context) {
+        return prefs(context).getBoolean("check_on_open", true);
+    }
+
+    public static void setCheckOnOpen(Context context, boolean value) {
+        prefs(context).edit().putBoolean("check_on_open", value).apply();
     }
 
     public static boolean ignoreTiny(Context context) {
@@ -88,11 +96,11 @@ public final class Prefs {
             builder.append(',');
         }
         builder.append(Math.max(0L, bytes));
-        prefs(context).edit().putString("cache_samples", builder.toString()).apply();
+        prefs(context).edit().putString("cache_samples_v2", builder.toString()).apply();
     }
 
     public static long[] cacheSamples(Context context) {
-        String raw = prefs(context).getString("cache_samples", "");
+        String raw = prefs(context).getString("cache_samples_v2", "");
         if (raw == null || raw.isEmpty()) {
             return new long[0];
         }

@@ -71,6 +71,8 @@
     <string name="settings_auto_mode_sub">Pick safe defaults and keep whitelisted apps safe.</string>
     <string name="settings_turbo">Turbo mode</string>
     <string name="settings_turbo_sub">Trim caches more aggressively using pm trim-caches.</string>
+    <string name="settings_check_open">Check cache size when open apps</string>
+    <string name="settings_check_open_sub">Automatically scan actual cache sizes on launch and when opening the Apps tab.</string>
     <string name="settings_ignore_tiny">Ignore tiny cache</string>
     <string name="settings_ignore_tiny_sub">Skip apps with less than 1 MB of cache.</string>
     <string name="settings_theme">Theme color</string>

@@ -6,11 +6,12 @@ Package: `app.arifnurrohim.cleaner`
 
 ## Features
 
-- Cache analysis using `dumpsys diskstats` with per-app cache sizes and app icons
+- Cache analysis from actual app cache directories (`cache`, `code_cache`, and external cache) with a `dumpsys diskstats` fallback
 - Multi-select cleaning with confirmation
 - Whitelist protection and one-tap star toggles
 - Cleaning history with per-app details
-- Auto mode, Turbo mode (`pm trim-caches`), and ignore-tiny-cache options
+- Auto mode, Turbo mode (enabled by default), and ignore-tiny-cache options
+- Automatic cache check on launch and when opening the Apps tab (enabled by default)
 - Three theme colors: Lavender, Teal, Pink
 - Home dashboard with storage gauge, Total/Used/Cache stats, and cache chart
 - Signed release builds without ads or paid limitations

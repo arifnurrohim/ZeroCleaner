@@ -108,6 +108,8 @@ public final class MainActivity extends BaseActivity
     private boolean permissionRequested;
     private boolean lastHasPermission;
     private boolean includeSystem = true;
+    private boolean scanCompleted;
+    private long lastAutoScanAt;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -393,6 +395,7 @@ public final class MainActivity extends BaseActivity
         updateFabState();
         if (tab == TAB_APPS) {
             updateSelectionUi();
+            maybeAutoScan(true);
         }
     }
 
@@ -427,9 +430,7 @@ public final class MainActivity extends BaseActivity
             } else if (currentTab == TAB_HISTORY) {
                 reloadHistory();
             }
-            if (shizuku.hasPermission() && allEntries.isEmpty() && !busy) {
-                analyze();
-            }
+            maybeAutoScan(false);
         }
     }
 
@@ -449,12 +450,28 @@ public final class MainActivity extends BaseActivity
         boolean granted = shizuku != null && shizuku.hasPermission();
         if (granted && !lastHasPermission) {
             lastHasPermission = true;
-            if (allEntries.isEmpty() && !busy) {
-                analyze();
-            }
+            maybeAutoScan(false);
         } else if (!granted) {
             lastHasPermission = false;
         }
+    }
+
+    private void maybeAutoScan(boolean tabOpened) {
+        if (busy || shizuku == null || !shizuku.hasPermission()) {
+            return;
+        }
+        if (!Prefs.isCheckOnOpen(this)) {
+            return;
+        }
+        if (!tabOpened && scanCompleted && currentTab != TAB_APPS) {
+            return;
+        }
+        long now = System.currentTimeMillis();
+        if (now - lastAutoScanAt < 1500L) {
+            return;
+        }
+        lastAutoScanAt = now;
+        analyze();
     }
 
     private void maybeRequestPermission() {
@@ -546,9 +563,9 @@ public final class MainActivity extends BaseActivity
         setBusy(true);
         executor.execute(() -> {
             try {
-                ShizukuManager.Result result = shizuku.exec("dumpsys diskstats");
+                ShizukuManager.Result result = shizuku.exec(CacheScanner.SCAN_COMMAND);
                 if (result.output == null || result.output.trim().isEmpty()) {
-                    throw new IllegalStateException("No output from dumpsys");
+                    throw new IllegalStateException("No output from cache scan");
                 }
                 CacheScanner.ScanResult scan = CacheScanner.scan(this, result.output, true);
                 main.post(() -> applyScan(scan));
@@ -567,6 +584,7 @@ public final class MainActivity extends BaseActivity
         }
         allEntries.clear();
         allEntries.addAll(scan.apps);
+        scanCompleted = true;
 
         long total = totalBytes();
         long free = scan.freeBytes;
